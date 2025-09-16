@@ -7,13 +7,28 @@
     <title>Document</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
-    <link rel="stylesheet" href="{% static 'css/cyborg.css' %}">
+    <link rel="stylesheet" href="{% static 'css/darklytheme.css' %}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <body>
     {% include 'components/navbar.html' %}
-    {% block content %}
+    <div class="container">
+        <br>
+        {% for message in messages %}
+            {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                <P id="message-timer" class="alert alert-success">
+                    <i class="fa fa-check" aria-hidden="true"></i> &nbsp; {{message}}
+                </P>
+
+            {% endif %}
+        {% endfor %}
+
+        {% block content %}
 
     {% endblock %}
+    </div>
+    
 </body>
-<script src="{% static 'js/bootstrap.js' %}"></script>
+    <script src="{% static 'js/bootstrap.js' %}"></script>
 </html>
